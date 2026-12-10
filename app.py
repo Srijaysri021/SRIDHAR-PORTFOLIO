@@ -1,0 +1,360 @@
+from pathlib import Path
+from nicegui import ui, app
+
+BASE_DIR = Path(__file__).resolve().parent
+
+app.add_static_files(
+    '/assets', str(BASE_DIR / 'assets')
+)
+
+ui.dark_mode().enable()
+
+ui.colors(
+    primary='#9333EA',
+    secondary='#A855F7',
+    accent='#C084FC'
+)
+
+ui.add_css('''
+body {
+    background: #09070F !important;
+    color: white;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg, #09070F, #251039, #09070F
+    );
+    border: 1px solid #633399;
+    border-radius: 25px;
+    padding: 40px;
+}
+
+.profile-photo {
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #A855F7;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 15px #9333EA;
+    }
+    to {
+        box-shadow: 0 0 40px #C084FC;
+    }
+}
+
+.project-card {
+    background: #171020 !important;
+    border: 1px solid #583080;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px #9333EA66;
+    border-color: #C084FC;
+}
+
+.skill-card {
+    background: #1B1029 !important;
+    border: 1px solid #492566;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    background: #351650 !important;
+    transform: scale(1.05);
+}
+
+.purple-text {
+    color: #C084FC !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+''')
+
+GITHUB = 'https://github.com/Srijaysri021'
+
+# NAVIGATION BAR
+
+with ui.header().style(
+    'background: #100B19;'
+    'border-bottom: 1px solid #583080;'
+).classes('items-center justify-between'):
+
+    ui.label('SRIDHAR.DEV').classes(
+        'text-2xl font-bold purple-text'
+    )
+
+    with ui.row().classes('items-center gap-4'):
+        ui.link('Home', '#home')
+        ui.link('Skills', '#skills')
+        ui.link('Projects', '#projects')
+        ui.link('Contact', '#contact')
+
+# MAIN CONTENT
+
+with ui.column().classes(
+    'w-full max-w-6xl mx-auto p-4 gap-10'
+):
+
+    # HERO SECTION
+
+    with ui.row().classes(
+        'hero w-full items-center justify-between'
+    ).props('id=home'):
+
+        with ui.column().classes('gap-4'):
+
+            ui.label(
+                'WELCOME TO MY PORTFOLIO'
+            ).classes(
+                'purple-text text-sm font-bold'
+            )
+
+            ui.label("I'm SRIDHAR").classes(
+                'text-5xl font-bold'
+            )
+
+            ui.label(
+                'Aspiring Python Developer'
+            ).classes(
+                'text-2xl purple-text'
+            )
+
+            ui.label(
+                'Generative AI & Data Analytics Learner'
+            ).classes('text-lg text-gray-300')
+
+            ui.label(
+                'Code. Learn. Build. Innovate.'
+            ).classes('text-gray-400')
+
+            with ui.row().classes('gap-3'):
+
+                ui.button(
+                    'View Projects',
+                    icon='code',
+                    on_click=lambda:
+                    ui.navigate.to('#projects')
+                )
+
+                ui.button(
+                    'GitHub Profile',
+                    icon='open_in_new',
+                    on_click=lambda:
+                    ui.navigate.to(
+                        GITHUB, new_tab=True
+                    )
+                ).props('outline')
+
+        ui.element('img').props(
+            'src="/assets/Profile%20Photo.jpeg" '
+            'alt="Sridhar profile photo"'
+        ).classes('profile-photo')
+
+    # ABOUT ME
+
+    ui.label('01 / ABOUT ME').classes(
+        'text-2xl font-bold purple-text'
+    )
+
+    ui.label(
+        'I am an aspiring Python developer '
+        'with an interest in Generative AI, '
+        'data analytics and software development. '
+        'I enjoy building practical applications '
+        'and continuously improving my technical skills.'
+    ).classes('text-lg text-gray-300')
+
+    # TECHNICAL SKILLS
+
+    ui.label('02 / TECHNICAL SKILLS').classes(
+        'text-2xl font-bold purple-text'
+    ).props('id=skills')
+
+    skills = [
+        ('Python', 'code'),
+        ('MySQL', 'storage'),
+        ('Generative AI', 'psychology'),
+        ('Git', 'account_tree'),
+        ('GitHub', 'terminal'),
+        ('VS Code', 'computer'),
+        ('Power BI', 'bar_chart'),
+        ('Tableau', 'analytics'),
+        ('Excel', 'table_chart'),
+        ('LM Studio', 'smart_toy')
+    ]
+
+    with ui.row().classes('w-full gap-4'):
+
+        for name, icon in skills:
+
+            with ui.card().classes(
+                'skill-card w-36 items-center p-5'
+            ):
+
+                ui.icon(icon).classes(
+                    'text-4xl purple-text'
+                )
+
+                ui.label(name).classes(
+                    'font-bold'
+                )
+
+    # FEATURED PROJECTS
+
+    ui.label('03 / FEATURED PROJECTS').classes(
+        'text-2xl font-bold purple-text'
+    ).props('id=projects')
+
+    projects = [
+        (
+            'ULTRON RAG AI',
+            'AI-powered document research application',
+            'smart_toy',
+            'Completed'
+        ),
+        (
+            'Retail Sales Analysis',
+            'Interactive Power BI dashboard',
+            'bar_chart',
+            'Completed'
+        ),
+        (
+            'Developer Portfolio',
+            'Professional Python portfolio website',
+            'language',
+            'In Progress'
+        ),
+        (
+            'Weather App',
+            'Live weather using Python APIs',
+            'cloud',
+            'Upcoming'
+        ),
+        (
+            'To-Do App',
+            'Personal task management application',
+            'checklist',
+            'Upcoming'
+        ),
+        (
+            'Expense Tracker',
+            'Income and expense management',
+            'payments',
+            'Upcoming'
+        ),
+        (
+            'Quiz Game',
+            'Interactive Python quiz application',
+            'quiz',
+            'Upcoming'
+        ),
+        (
+            'URL Shortener',
+            'Python URL shortening service',
+            'link',
+            'Upcoming'
+        ),
+        (
+            'Full-Stack Application',
+            'User login and dashboard system',
+            'lock',
+            'Upcoming'
+        )
+    ]
+
+    with ui.row().classes('w-full gap-5'):
+
+        for name, desc, icon, status in projects:
+
+            with ui.card().classes(
+                'project-card w-80 p-6 gap-3'
+            ):
+
+                ui.icon(icon).classes(
+                    'text-5xl purple-text'
+                )
+
+                ui.label(name).classes(
+                    'text-xl font-bold'
+                )
+
+                ui.label(desc).classes(
+                    'text-gray-400'
+                )
+
+                color = {
+                    'Completed': 'green',
+                    'In Progress': 'orange',
+                    'Upcoming': 'purple'
+                }[status]
+
+                ui.badge(status, color=color)
+
+    # CONTACT SECTION
+
+    ui.label('04 / CONNECT WITH ME').classes(
+        'text-2xl font-bold purple-text'
+    ).props('id=contact')
+
+    with ui.card().classes(
+        'project-card w-full items-center p-8'
+    ):
+
+        ui.label(
+            "Let's Connect & Build Together"
+        ).classes('text-2xl font-bold')
+
+        ui.label(
+            'Open to learning, collaboration '
+            'and entry-level IT opportunities.'
+        ).classes('text-gray-400')
+
+        ui.button(
+            'Visit My GitHub',
+            icon='open_in_new',
+            on_click=lambda:
+            ui.navigate.to(GITHUB, new_tab=True)
+        )
+        ui.button(
+            'Connect on LinkedIn',
+            icon='person_add',
+            on_click=lambda:
+            ui.navigate.to(
+                'https://linkedin.com/in/sridhar021/',
+                new_tab=True
+            )
+        ).props('outline')
+        ui.button(
+            'Email Me',
+            icon='mail',
+            on_click=lambda: ui.navigate.to(
+                'mailto:srijay021@gmail.com'
+            )
+        ).props('outline')
+    ui.separator()
+
+    ui.label(
+        '© 2026 SRIDHAR | Designed & Built with Python'
+    ).classes(
+        'w-full text-center text-gray-400'
+    )
+
+# RUN APPLICATION
+
+ui.run(
+    title='SRIDHAR | Developer Portfolio',
+    port=8081,
+    reload=False
+)
