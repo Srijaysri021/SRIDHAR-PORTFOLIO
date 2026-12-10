@@ -353,8 +353,12 @@ with ui.column().classes(
 
 # RUN APPLICATION
 
+import os
+
 ui.run(
     title='SRIDHAR | Developer Portfolio',
-    port=8081,
-    reload=False
+    host='0.0.0.0',
+    port=int(os.environ.get('PORT', 8081)),
+    reload=False,
+    show=False
 )
