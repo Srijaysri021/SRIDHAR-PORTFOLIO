@@ -95,3 +95,22 @@ Aspiring Python Developer | Generative AI & Data Analytics Learner
 <p align="center">
   © 2026 SRIDHAR.DEV
 </p>
+
+
+## Website Preview
+
+### 01 | Developer Homepage
+
+![Homepage](homepage.png.png)
+
+---
+
+### 02 | Featured Projects
+
+![Projects](projects.png.png)
+
+---
+
+### 03 | Connect With Me
+
+![Contact](contact.png.png)
