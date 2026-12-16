@@ -281,10 +281,10 @@ with ui.column().classes(
             'Completed'
         ),
         (
-            'Weather App',
-            'Live weather using Python APIs',
+            'SRIDHAR WEATHER',
+            'Real-time weather Intelligence Dashboard',
             'cloud',
-            'Upcoming'
+            'Completed'
         ),
         (
             'To-Do App',
@@ -349,7 +349,8 @@ with ui.column().classes(
                 project_links = {
                     'ULTRON RAG AI': 'https://github.com/Srijaysri021/ULTRON-Project',
                     'Retail Sales Analysis': 'https://github.com/Srijaysri021/Retail-Sales-Analysis',
-                    'Developer Portfolio': 'https://github.com/Srijaysri021/SRIDHAR-PORTFOLIO'
+                    'Developer Portfolio': 'https://github.com/Srijaysri021/SRIDHAR-PORTFOLIO',
+                    'SRIDHAR WEATHER': 'https://github.com/Srijaysri021/SRIDHAR-WEATHER'
                 }
 
                 if name in project_links:
