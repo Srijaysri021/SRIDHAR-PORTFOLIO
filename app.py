@@ -287,6 +287,12 @@ with ui.column().classes(
             'Completed'
         ),
         (
+             'Tableau Sales Dashboard',
+             'Interactive sales and business analytics dashboard',
+             'bar_chart',
+             'Completed'
+        ),
+        ( 
             'To-Do App',
             'Personal task management application',
             'checklist',
@@ -350,7 +356,8 @@ with ui.column().classes(
                     'ULTRON RAG AI': 'https://github.com/Srijaysri021/ULTRON-Project',
                     'Retail Sales Analysis': 'https://github.com/Srijaysri021/Retail-Sales-Analysis',
                     'Developer Portfolio': 'https://github.com/Srijaysri021/SRIDHAR-PORTFOLIO',
-                    'SRIDHAR WEATHER': 'https://github.com/Srijaysri021/SRIDHAR-WEATHER'
+                    'SRIDHAR WEATHER': 'https://github.com/Srijaysri021/SRIDHAR-WEATHER',
+                    'Tableau Sales Dashboard': 'https://github.com/Srijaysri021/Tableau-Sales-Dashboard'
                 }
 
                 if name in project_links:
