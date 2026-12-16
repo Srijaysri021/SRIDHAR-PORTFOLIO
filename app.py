@@ -345,10 +345,10 @@ with ui.column().classes(
                 )
 
                 color = {
-                    'Completed': 'green',
-                    'In Progress': 'orange',
-                    'Upcoming': 'purple'
-                }[status]
+                    'completed': 'green',
+                    'in_progress': 'orange',
+                    'upcoming': 'purple'
+                }[status.strip().lower()]
 
                 ui.badge(status, color=color)
 
