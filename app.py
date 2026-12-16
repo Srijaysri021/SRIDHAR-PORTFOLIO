@@ -296,13 +296,13 @@ with ui.column().classes(
             'To-Do App',
             'Personal task management application',
             'checklist',
-            'Upcoming'
+            'Completed'
         ),
         (
             'Expense Tracker',
             'Income and expense management',
             'payments',
-            'Upcoming'
+            'upcoming'
         ),
         (
             'Quiz Game',
@@ -357,7 +357,8 @@ with ui.column().classes(
                     'Retail Sales Analysis': 'https://github.com/Srijaysri021/Retail-Sales-Analysis',
                     'Developer Portfolio': 'https://github.com/Srijaysri021/SRIDHAR-PORTFOLIO',
                     'SRIDHAR WEATHER': 'https://github.com/Srijaysri021/SRIDHAR-WEATHER',
-                    'Tableau Sales Dashboard': 'https://github.com/Srijaysri021/Tableau-Sales-Dashboard'
+                    'Tableau Sales Dashboard': 'https://github.com/Srijaysri021/Tableau-Sales-Dashboard',
+                    'To-Do App': 'https://sridhar-todo.onrender.com',
                 }
 
                 if name in project_links:
