@@ -195,12 +195,56 @@ with ui.column().classes(
         ('LM Studio', 'smart_toy')
     ]
 
+    skill_details = {
+        'Python': 'Python programming, application development, NiceGUI and Streamlit.',
+        'MySQL': 'Learning SQL queries and relational database management.',
+        'Generative AI': 'RAG applications, LLMs and AI-powered document research.',
+        'Git': 'Version control and source code management.',
+        'GitHub': 'Project repositories, documentation and code sharing.',
+        'VS Code': 'Python development, debugging and project management.',
+        'Power BI': 'Interactive dashboards and retail sales analysis.',
+        'Tableau': 'Learning data visualization and business analytics.',
+        'Excel': 'Learning data analysis, formulas and reporting.',
+        'LM Studio': 'Exploring local LLMs and Generative AI applications.'
+    }
+
+    def show_skill(name, icon):
+        with ui.dialog() as dialog:
+            with ui.card().classes(
+                'w-96 max-w-full items-center p-6'
+            ).style(
+                'background: #151020; '
+                'color: white; '
+                'border: 1px solid #8b5cf6;'
+            ):
+                ui.icon(icon).classes(
+                    'text-5xl purple-text'
+                )
+
+                ui.label(name).classes(
+                    'text-2xl font-bold purple-text'
+                )
+
+                ui.label(
+                    skill_details[name]
+                ).classes('text-center text-gray-300')
+
+                ui.button(
+                    'CLOSE',
+                    on_click=dialog.close
+                ).props('outline color=purple')
+
+        dialog.open()
+
     with ui.row().classes('w-full gap-4'):
 
         for name, icon in skills:
 
             with ui.card().classes(
-                'skill-card w-36 items-center p-5'
+                'skill-card w-36 items-center p-5 cursor-pointer'
+            ).on(
+                'click',
+                lambda e, n=name, i=icon: show_skill(n, i)
             ):
 
                 ui.icon(icon).classes(
@@ -234,7 +278,7 @@ with ui.column().classes(
             'Developer Portfolio',
             'Professional Python portfolio website',
             'language',
-            'In Progress'
+            'Completed'
         ),
         (
             'Weather App',
@@ -302,6 +346,28 @@ with ui.column().classes(
 
                 ui.badge(status, color=color)
 
+                project_links = {
+                    'ULTRON RAG AI': 'https://github.com/Srijaysri021/ULTRON-Project',
+                    'Retail Sales Analysis': 'https://github.com/Srijaysri021/Retail-Sales-Analysis',
+                    'Developer Portfolio': 'https://github.com/Srijaysri021/SRIDHAR-PORTFOLIO'
+                }
+
+                if name in project_links:
+                    ui.button(
+                        'VIEW PROJECT',
+                        icon='open_in_new',
+                        on_click=lambda url=project_links[name]: ui.navigate.to(
+                            url, new_tab=True
+                        )
+                    ).props('outline').classes('w-full')
+                else:
+                    ui.button(
+                        'COMING SOON',
+                        icon='schedule'
+                    ).props('outline disable').classes('w-full')
+
+               
+                            
     # CONTACT SECTION
 
     ui.label('04 / CONNECT WITH ME').classes(
