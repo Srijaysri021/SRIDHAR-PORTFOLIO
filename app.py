@@ -302,7 +302,7 @@ with ui.column().classes(
             'Expense Tracker',
             'Income and expense management',
             'payments',
-            'upcoming'
+            'Completed'
         ),
         (
             'Quiz Game',
@@ -359,6 +359,7 @@ with ui.column().classes(
                     'SRIDHAR WEATHER': 'https://github.com/Srijaysri021/SRIDHAR-WEATHER',
                     'Tableau Sales Dashboard': 'https://github.com/Srijaysri021/Tableau-Sales-Dashboard',
                     'To-Do App': 'https://sridhar-todo.onrender.com',
+                    'Expense Tracker': 'https://github.com/Srijaysri021/EXPENSE-TRACKER',
                 }
 
                 if name in project_links:
