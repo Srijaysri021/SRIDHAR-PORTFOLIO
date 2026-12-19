@@ -292,6 +292,12 @@ with ui.column().classes(
              'bar_chart',
              'Completed'
         ),
+        (
+             'AI Resume Analyzer',
+             'Intelligent resume analysis and skill matching system',
+             'description',
+             'Completed'
+),
         ( 
             'To-Do App',
             'Personal task management application',
@@ -360,6 +366,7 @@ with ui.column().classes(
                     'Tableau Sales Dashboard': 'https://github.com/Srijaysri021/Tableau-Sales-Dashboard',
                     'To-Do App': 'https://sridhar-todo.onrender.com',
                     'Expense Tracker': 'https://github.com/Srijaysri021/EXPENSE-TRACKER',
+                    'AI Resume Analyzer': 'https://github.com/Srijaysri021/AI-Resume-Analyzer'
                 }
 
                 if name in project_links:
